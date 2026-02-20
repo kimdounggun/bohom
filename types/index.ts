@@ -2,6 +2,8 @@ export interface Profile {
   id: string
   slug: string
   name: string
+  /** 고객 마음을 끌 한 줄 훅 (예: 당신의 10년 뒤 자산, 숫자로 증명하겠습니다) */
+  headline?: string
   title?: string
   phone?: string
   email?: string

@@ -14,7 +14,7 @@ export default function CareerSection({ careers }: CareerSectionProps) {
   }
 
   return (
-    <section className="py-12 px-4 sm:py-16 sm:px-6 bg-slate-100">
+    <section id="career" className="py-12 px-4 sm:py-16 sm:px-6 bg-slate-100 scroll-mt-16 sm:scroll-mt-20">
       <div className="max-w-4xl mx-auto">
         <h2 className="text-xl sm:text-2xl font-bold mb-8 sm:mb-10 text-slate-800">경력</h2>
         <div className="space-y-6 sm:space-y-8">

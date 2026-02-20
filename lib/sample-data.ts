@@ -4,13 +4,14 @@ export const SAMPLE_PROFILE: Profile = {
   id: '00000000-0000-0000-0000-000000000001',
   slug: '이민성',
   name: '이민성',
+  headline: '당신의 10년 뒤 자산, 숫자로 증명하겠습니다',
   title: '삼성생명 보험설계사 · CFP',
   profile_image_url: '/profile.png',
   phone: '010-1234-5678',
   email: 'lee@example.com',
   kakao_channel_url: 'https://pf.kakao.com/_abc123',
   introduction:
-    '안녕하세요. 삼성생명 보험설계사 이민성입니다.\n고객 한 분 한 분의 미래를 함께 설계하는 것을 최우선으로 생각하며, 최적의 보험 상품을 추천해드리겠습니다.',
+    '고객 한 분 한 분의 미래를 함께 설계하는 것을 최우선으로 생각하며, 최적의 보험 상품을 추천해드리겠습니다.',
   consultation_method:
     '📞 전화 상담: 평일 오전 9시 ~ 오후 6시\n💬 카카오톡 상담: 24시간 가능 (응답은 평일 기준)\n🏢 방문 상담: 사전 예약 후 가능\n\n상담은 무료이며, 고객님의 상황에 맞는 최적의 보험을 제안해드립니다.',
   created_at: new Date().toISOString(),
