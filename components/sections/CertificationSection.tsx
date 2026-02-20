@@ -15,14 +15,14 @@ export default function CertificationSection({ certifications }: CertificationSe
   }
 
   return (
-    <section className="py-16 px-6 bg-slate-50">
+    <section className="py-12 px-4 sm:py-16 sm:px-6 bg-white">
       <div className="max-w-4xl mx-auto">
-        <h2 className="text-2xl font-bold mb-10 text-slate-800">자격증</h2>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <h2 className="text-xl sm:text-2xl font-bold mb-8 sm:mb-10 text-slate-800">자격증</h2>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
           {certifications.map((cert) => (
             <div
               key={cert.id}
-              className="bg-white rounded-xl p-6 shadow-sm border border-slate-200 hover:shadow-md transition-shadow"
+              className="bg-slate-50 rounded-xl p-4 sm:p-6 shadow-sm border border-slate-200 hover:shadow-md transition-shadow"
             >
               {cert.image_url && (
                 <div className="relative w-full h-32 mb-4 rounded-lg overflow-hidden">

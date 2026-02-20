@@ -14,14 +14,14 @@ export default function ReviewsSection({ reviews }: ReviewsSectionProps) {
   }
 
   return (
-    <section className="py-16 px-6 bg-slate-50">
+    <section className="py-12 px-4 sm:py-16 sm:px-6 bg-primary-50">
       <div className="max-w-4xl mx-auto">
-        <h2 className="text-2xl font-bold mb-10 text-slate-800">고객 후기</h2>
-        <div className="space-y-6">
+        <h2 className="text-xl sm:text-2xl font-bold mb-8 sm:mb-10 text-slate-800">고객 후기</h2>
+        <div className="space-y-4 sm:space-y-6">
           {reviews.map((review) => (
             <div
               key={review.id}
-              className="bg-white rounded-xl p-6 shadow-sm border border-slate-200"
+              className="bg-white rounded-xl p-4 sm:p-6 shadow-sm border border-slate-200"
             >
               <div className="flex items-start justify-between mb-3">
                 <div>
@@ -34,7 +34,12 @@ export default function ReviewsSection({ reviews }: ReviewsSectionProps) {
                     )}
                   </div>
                   {review.client_age_range && (
-                    <p className="text-sm text-slate-500">{review.client_age_range}</p>
+                    <p className="text-sm text-slate-500 flex items-center gap-1.5">
+                      <svg className="w-4 h-4 text-primary-500 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+                      </svg>
+                      {review.client_age_range}
+                    </p>
                   )}
                 </div>
                 {review.rating && (
@@ -52,7 +57,7 @@ export default function ReviewsSection({ reviews }: ReviewsSectionProps) {
                   </div>
                 )}
               </div>
-              <p className="text-slate-600 leading-relaxed mb-2">{review.content}</p>
+              <p className="text-slate-600 leading-relaxed mb-2 text-[15px] sm:text-base">{review.content}</p>
               <p className="text-xs text-slate-400">{formatDate(review.created_at)}</p>
             </div>
           ))}

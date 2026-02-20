@@ -67,13 +67,14 @@ export default function ConsultationForm({
   }
 
   return (
-    <div className="bg-white rounded-xl p-6 border border-slate-200 shadow-sm">
+    <div className="bg-white rounded-xl p-4 sm:p-6 border border-slate-200 shadow-sm">
       {!embedded && (
-        <div className="flex items-center justify-between mb-6">
-          <h3 className="text-xl font-bold text-slate-800">상담 신청</h3>
+        <div className="flex items-center justify-between mb-5 sm:mb-6">
+          <h3 className="text-lg sm:text-xl font-bold text-slate-800">상담 신청</h3>
           <button
             onClick={onClose}
-            className="text-slate-500 hover:text-slate-700 text-2xl leading-none transition-colors"
+            className="min-h-[44px] min-w-[44px] flex items-center justify-center text-slate-500 hover:text-slate-700 text-2xl leading-none transition-colors -mr-2"
+            aria-label="닫기"
           >
             ×
           </button>
@@ -88,7 +89,7 @@ export default function ConsultationForm({
             {...register('name')}
             type="text"
             id="name"
-            className="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-lg text-slate-800 placeholder-slate-400 focus:ring-2 focus:ring-primary-500 focus:border-primary-500"
+            className="w-full min-h-[48px] px-4 py-3 text-base bg-slate-50 border border-slate-200 rounded-lg text-slate-800 placeholder-slate-400 focus:ring-2 focus:ring-primary-500 focus:border-primary-500"
             placeholder="홍길동"
           />
           {errors.name && (
@@ -104,7 +105,7 @@ export default function ConsultationForm({
             {...register('phone')}
             type="tel"
             id="phone"
-            className="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-lg text-slate-800 placeholder-slate-400 focus:ring-2 focus:ring-primary-500 focus:border-primary-500"
+            className="w-full min-h-[48px] px-4 py-3 text-base bg-slate-50 border border-slate-200 rounded-lg text-slate-800 placeholder-slate-400 focus:ring-2 focus:ring-primary-500 focus:border-primary-500"
             placeholder="010-1234-5678"
           />
           {errors.phone && (
@@ -120,7 +121,7 @@ export default function ConsultationForm({
             {...register('email')}
             type="email"
             id="email"
-            className="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-lg text-slate-800 placeholder-slate-400 focus:ring-2 focus:ring-primary-500 focus:border-primary-500"
+            className="w-full min-h-[48px] px-4 py-3 text-base bg-slate-50 border border-slate-200 rounded-lg text-slate-800 placeholder-slate-400 focus:ring-2 focus:ring-primary-500 focus:border-primary-500"
             placeholder="example@email.com"
           />
           {errors.email && (
@@ -138,7 +139,7 @@ export default function ConsultationForm({
           <select
             {...register('preferred_contact_method')}
             id="preferred_contact_method"
-            className="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-lg text-slate-800 focus:ring-2 focus:ring-primary-500 focus:border-primary-500"
+            className="w-full min-h-[48px] px-4 py-3 text-base bg-slate-50 border border-slate-200 rounded-lg text-slate-800 focus:ring-2 focus:ring-primary-500 focus:border-primary-500"
           >
             <option value="">선택해주세요</option>
             <option value="phone">전화</option>
@@ -157,7 +158,7 @@ export default function ConsultationForm({
           <select
             {...register('consultation_type')}
             id="consultation_type"
-            className="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-lg text-slate-800 focus:ring-2 focus:ring-primary-500 focus:border-primary-500"
+            className="w-full min-h-[48px] px-4 py-3 text-base bg-slate-50 border border-slate-200 rounded-lg text-slate-800 focus:ring-2 focus:ring-primary-500 focus:border-primary-500"
           >
             <option value="">선택해주세요</option>
             <option value="life">생명보험</option>
@@ -176,17 +177,17 @@ export default function ConsultationForm({
             {...register('message')}
             id="message"
             rows={4}
-            className="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-lg text-slate-800 placeholder-slate-400 focus:ring-2 focus:ring-primary-500 focus:border-primary-500"
+            className="w-full min-h-[120px] px-4 py-3 text-base bg-slate-50 border border-slate-200 rounded-lg text-slate-800 placeholder-slate-400 focus:ring-2 focus:ring-primary-500 focus:border-primary-500 resize-y"
             placeholder="상담하고 싶은 내용을 간단히 적어주세요"
           />
         </div>
 
-        <div className="flex gap-3 pt-2">
+        <div className="flex flex-col sm:flex-row gap-3 pt-2">
           {!embedded && (
             <button
               type="button"
               onClick={onClose}
-              className="flex-1 px-4 py-2.5 border border-slate-300 text-slate-700 rounded-lg hover:bg-slate-50 transition-colors"
+              className="flex-1 min-h-[48px] px-4 py-3 border border-slate-300 text-slate-700 rounded-lg hover:bg-slate-50 transition-colors text-base font-medium"
             >
               취소
             </button>
@@ -194,9 +195,9 @@ export default function ConsultationForm({
           <button
             type="submit"
             disabled={isSubmitting}
-            className={`px-4 py-2.5 bg-primary-500 hover:bg-primary-600 text-white rounded-lg transition-colors disabled:opacity-50 disabled:cursor-not-allowed font-medium ${embedded ? 'w-full' : 'flex-1'}`}
+            className={`min-h-[52px] py-4 px-6 sm:px-8 bg-primary-500 hover:bg-primary-600 text-white text-base sm:text-lg font-bold rounded-xl shadow-lg shadow-primary-500/30 hover:shadow-xl hover:-translate-y-0.5 transition-all disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none ${embedded ? 'w-full' : 'flex-1'}`}
           >
-            {isSubmitting ? '제출 중...' : '신청하기'}
+            {isSubmitting ? '제출 중...' : '상담 신청하기'}
           </button>
         </div>
       </form>
