@@ -1,0 +1,41 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // 프로필은 모든 사용자가 읽을 수 있음
+    match /profiles/{profileId} {
+      allow read: if true;
+      allow write: if false; // 관리자만 수정 가능하도록 인증 추가 필요
+    }
+    
+    // 자격증은 모든 사용자가 읽을 수 있음
+    match /certifications/{certId} {
+      allow read: if true;
+      allow write: if false;
+    }
+    
+    // 경력은 모든 사용자가 읽을 수 있음
+    match /careers/{careerId} {
+      allow read: if true;
+      allow write: if false;
+    }
+    
+    // 처리사례는 모든 사용자가 읽을 수 있음
+    match /cases/{caseId} {
+      allow read: if true;
+      allow write: if false;
+    }
+    
+    // 고객 후기는 모든 사용자가 읽을 수 있음
+    match /reviews/{reviewId} {
+      allow read: if true;
+      allow write: if false;
+    }
+    
+    // 상담 신청은 모든 사용자가 생성할 수 있음
+    match /consultations/{consultationId} {
+      allow read: if false; // 관리자만 읽을 수 있도록
+      allow create: if true;
+      allow update, delete: if false;
+    }
+  }
+}
