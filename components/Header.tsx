@@ -20,13 +20,13 @@ export default function Header({ profile }: HeaderProps) {
   return (
     <header className="fixed top-0 left-0 right-0 z-50 px-4 py-3 sm:px-6 sm:py-4 bg-white/95 backdrop-blur-sm border-b border-slate-200/80 shadow-sm pl-[max(1rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))]">
       <div className="max-w-6xl mx-auto flex items-center justify-between gap-4">
-        <a href="#" className="flex items-center h-10 sm:h-12 relative w-[140px] sm:w-[200px] shrink-0">
+        <a href="#" className="flex items-center h-8 sm:h-9 relative w-[112px] sm:w-[140px] shrink-0" title={profile.name}>
           <Image
             src={LOGO_PATH}
             alt={`${profile.name} 보험상담`}
             fill
             className="object-contain object-left"
-            sizes="(max-width: 640px) 140px, 200px"
+            sizes="(max-width: 640px) 112px, 140px"
             priority
             quality={95}
           />

@@ -2,16 +2,24 @@
 export interface HeroStat {
   value: string
   label: string
+  /** 이모지 아이콘 (예: 👥 💸 ✂️) */
+  icon?: string
 }
 
 export interface Profile {
   id: string
   slug: string
   name: string
-  /** 결과가 보이는 메인 카피 (예: 보험 잘못 들면 10년 뒤 최소 수천만 원 차이...) */
+  /** 메인 카피 서브 (작게, 첫 줄) */
+  headline_sub?: string
+  /** 메인 카피 본문 (크게 Bold, 두 번째 줄) */
+  headline_main?: string
+  /** 레거시: 결과가 보이는 메인 카피 (headline_sub/main 없을 때 사용) */
   headline?: string
   /** 직함/포지션 (예: 보험 리모델링 전문 · CFP) */
   title?: string
+  /** 상담 프로세스 3단 요약 (예: 현재 보험 진단 → 불필요 특약 정리 → ...) */
+  process_steps?: string[]
   /** 이름·직함 아래 한 줄 숫자 요약 (예: 누적 상담 1,200+ / 평균 보험료 31% 절감) */
   stats_line?: string
   /** 첫 화면 성과 카드 3개 */
