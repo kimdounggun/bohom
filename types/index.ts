@@ -1,16 +1,30 @@
+/** 히어로 성과 요약 카드 (숫자로 신뢰 전달) */
+export interface HeroStat {
+  value: string
+  label: string
+}
+
 export interface Profile {
   id: string
   slug: string
   name: string
-  /** 고객 마음을 끌 한 줄 훅 (예: 당신의 10년 뒤 자산, 숫자로 증명하겠습니다) */
+  /** 결과가 보이는 메인 카피 (예: 보험 잘못 들면 10년 뒤 최소 수천만 원 차이...) */
   headline?: string
+  /** 직함/포지션 (예: 보험 리모델링 전문 · CFP) */
   title?: string
+  /** 이름·직함 아래 한 줄 숫자 요약 (예: 누적 상담 1,200+ / 평균 보험료 31% 절감) */
+  stats_line?: string
+  /** 첫 화면 성과 카드 3개 */
+  hero_stats?: HeroStat[]
   phone?: string
   email?: string
   kakao_channel_url?: string
   profile_image_url?: string
+  /** 슬로건/한 줄 소개 (예: 보험을 파는 사람이 아니라, 줄여주는 사람입니다) */
   introduction?: string
   consultation_method?: string
+  /** 메인 CTA 버튼 문구 (예: 내 보험, 손해 보는지 바로 확인) */
+  cta_text?: string
   created_at: string
   updated_at: string
 }
